@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{FIRST}}'s Claude starter kit</title>
+<meta name="claude:search" content="An onboarding page for a personal Claude Code setup. Shows a setup checklist, the installed agents with example requests, a search over every skill, when to use the gstack review toolkit, habits for asking, and the safety rules that are on. Dark command-centre look with tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07070f;--surf2:#17172b;--surf3:#20203a;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.14);
+  --text:#edeef7;--text2:#a8abc7;--muted:#8b8fae;--brand:#7672D0;--lt:#A5A1E8;--violet:#9F64FF;
+  --green:#3ED598;--orange:#FFA340;--grid:rgba(255,255,255,.028);--glass:rgba(9,9,20,.78);
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(900px 520px at 8% -10%,rgba(118,114,208,.20),transparent 60%),
+  radial-gradient(700px 460px at 92% 2%,rgba(159,100,255,.13),transparent 60%),
+  radial-gradient(900px 600px at 50% 106%,rgba(29,44,129,.30),transparent 62%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:28px 16px 80px}
+a{color:var(--lt)}:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:6px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:34px;line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:4px 0 10px}
+.lead{color:var(--text2);margin:0 0 16px;max-width:60ch}
+.pan{border-radius:15px;border:1px solid var(--line);padding:19px 21px;margin-bottom:15px;background-image:radial-gradient(circle,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.pan.z{background:linear-gradient(150deg,rgba(118,114,208,.14),rgba(14,14,30,.45) 62%);border-color:rgba(165,161,232,.22)}
+.pan.g{background:linear-gradient(150deg,rgba(62,213,152,.10),rgba(10,20,16,.45) 62%);border-color:rgba(62,213,152,.19)}
+.pan.v{background:linear-gradient(150deg,rgba(159,100,255,.11),rgba(16,10,26,.45) 62%);border-color:rgba(159,100,255,.20)}
+.pan.o{background:linear-gradient(150deg,rgba(255,163,64,.10),rgba(22,17,10,.45) 62%);border-color:rgba(255,163,64,.19)}
+.pan.n{background:linear-gradient(150deg,rgba(255,255,255,.035),rgba(14,14,26,.45) 62%)}
+.pl{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--text2);margin-bottom:10px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.num{font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nums div:nth-child(1) .num{color:var(--lt)}.nums div:nth-child(2) .num{color:var(--violet)}.nums div:nth-child(3) .num{color:var(--green)}
+.unit{font-size:13px;color:var(--text2)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px}
+.bar{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--green))}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:8px 0 14px;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs button{flex:none;font:500 14px var(--sans);color:var(--text2);background:transparent;border:1px solid var(--line);border-radius:9px;padding:10px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;background:rgba(118,114,208,.22);border-color:rgba(165,161,232,.4)}
+.view{display:none}.view.on{display:block}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.tick{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surf2);color:var(--muted);font:700 16px var(--sans);display:grid;place-items:center}
+.tick.on{background:rgba(62,213,152,.18);border-color:rgba(62,213,152,.5);color:var(--green)}
+.step h3{margin:2px 0 4px;font-size:17px}.step p{margin:0 0 10px;color:var(--text2)}
+pre{position:relative;margin:0;background:#0c0c1a;border:1px solid var(--line);border-radius:10px;padding:12px 76px 12px 14px;white-space:pre-wrap;font:13px/1.6 ui-monospace,Consolas,monospace;color:#d9dbf0;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;font:500 12px var(--sans);color:var(--lt);background:var(--surf3);border:1px solid var(--line2);border-radius:7px;padding:6px 10px;min-height:32px;cursor:pointer}
+.see{font-size:13px;color:var(--green);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:13px;padding:14px 17px;background:linear-gradient(150deg,rgba(118,114,208,.07),rgba(12,18,16,.4) 62%)}
+.card h4{margin:0 0 2px;font-size:15.5px;overflow-wrap:anywhere}.card .what{color:var(--text2);font-size:14px;margin:0 0 10px}
+.say{font-size:13.5px;border-left:2px solid var(--violet);padding:6px 10px;background:rgba(159,100,255,.07);border-radius:0 8px 8px 0}
+.say b{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;color:var(--lt);border:1px solid rgba(165,161,232,.4);display:inline-block;margin-bottom:8px}
+.search{width:100%;font:16px var(--sans);color:var(--text);background:var(--surf2);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;min-height:46px;margin-bottom:12px}
+.search::placeholder{color:var(--muted)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+.row code{color:var(--lt);font:500 13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.row code i{font-style:normal;color:var(--muted);font-size:11px;margin-left:6px}
+.row span{color:var(--text2);font-size:14px}
+.empty{color:var(--muted);font-size:14px;padding:10px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.025);font-size:13.5px;color:var(--text2)}.flow b{display:block;color:var(--text)}
+ul.clean{margin:0;padding-left:18px;color:var(--text2)}ul.clean li{margin:4px 0}
+.foot{color:var(--muted);font-size:12.5px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="pan z">
+      <div class="pl">Your Claude starter kit</div>
+      <h1 id="hello">Welcome, {{FIRST}}.</h1>
+      <p class="lead">Your setup drafts documents, checks work before you see it, answers in plain words and never sends anything on its own. Start with the checklist, then pick a job below.</p>
+      <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="unit" id="ptxt"></span></div>
+    </div>
+    <div class="pan n">
+      <div class="pl">What's installed</div>
+      <div class="nums">
+        <div><div class="num" id="na"></div><div class="unit">agents</div></div>
+        <div><div class="num" id="ns"></div><div class="unit">skills</div></div>
+        <div><div class="num">5</div><div class="unit">safety rules on</div></div>
+      </div>
+      <p class="unit" style="margin:14px 0 0">Counted on your computer when this page was built. You don't need most of them yet; the tabs show where to start.</p>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Starter kit sections">
+    <button role="tab" data-v="start" aria-selected="true">Start here</button>
+    <button role="tab" data-v="agents" aria-selected="false">Your agents</button>
+    <button role="tab" data-v="skills" aria-selected="false">Find any skill</button>
+    <button role="tab" data-v="gstack" aria-selected="false">gstack</button>
+    <button role="tab" data-v="ask" aria-selected="false">How to ask</button>
+    <button role="tab" data-v="safe" aria-selected="false">Safety</button>
+  </nav>
+
+  <section class="view on" id="v-start"><div id="steps"></div></section>
+
+  <section class="view" id="v-agents">
+    <p class="lead">An agent is a specialist Claude hands one job to. Name it in your request, or let Claude pick. Start with these.</p>
+    <div class="grid" id="agents"></div>
+  </section>
+
+  <section class="view" id="v-skills">
+    <p class="lead">A skill is a saved way of doing one thing. Type a job in plain words to find one.</p>
+    <input class="search" id="q" type="search" placeholder="Try: letter, contract, report, review" aria-label="Search skills and agents">
+    <div class="rows" id="list"></div>
+  </section>
+
+  <section class="view" id="v-gstack">
+    <div class="pan v">
+      <div class="pl">When to use gstack</div>
+      <p class="lead" style="margin:0" id="gintro"></p>
+    </div>
+    <div class="grid" id="gstack"></div>
+    <div class="pan o" style="margin-top:12px">
+      <div class="pl">Two things to know</div>
+      <ul class="clean">
+        <li><b>It never ships on its own.</b> Commands that publish or deploy stay blocked; you run those yourself.</li>
+        <li><b>Some commands start several agents</b>, which costs more. Claude says so before running one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="view" id="v-ask">
+    <div class="pan v">
+      <div class="pl">Bigger work runs in steps, with you deciding</div>
+      <p class="lead" style="margin-bottom:10px">Type <b>/go</b> and describe what you want: a tracker, a form, a policy pack, some research. A small team of agents plans it, builds it and checks it. It asks you only at four points.</p>
+      <div class="flow">
+        <div><b>1 · Idea</b>Is it worth doing?</div>
+        <div><b>2 · Scope</b>What is in, what is out</div>
+        <div><b>3 · Plan + look</b>You see a demo first</div>
+        <div><b>4 · Done</b>Checked before you see it</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="tag">Habit</span><h4>Ask for the deeper version</h4><p class="what">Start a task with "what would a top professional do here?" Claude names the raw material, the methods, and an outside check, then rewrites your ask.</p></div>
+      <div class="card"><span class="tag">Habit</span><h4>Ask for a demo before building</h4><p class="what">For anything with a screen, say "demo first". You see the look before any work is done.</p></div>
+      <div class="card"><span class="tag">Habit</span><h4>Replies come in three parts</h4><p class="what">Done, Doing next, Need from you. Short. Say "more detail" when you want it.</p></div>
+      <div class="card"><span class="tag">Habit</span><h4>Teach it your rules</h4><p class="what">Say "add this to my playbook". It saves the rule with your words and the reason, and follows it from then on.</p></div>
+      <div class="card"><span class="tag">Habit</span><h4>Say when it is wrong</h4><p class="what">Claude checks the record before defending itself. It never fills in a number or date you didn't give it.</p></div>
+      <div class="card"><span class="tag">Habit</span><h4>One project, one folder</h4><p class="what">Keep each piece of work in its own folder. Claude keeps a short brief there so the next chat starts where you stopped.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-safe">
+    <div class="pan g">
+      <div class="pl">Switched on for you</div>
+      <ul class="clean">
+        <li><b>Never sends anything.</b> Mail, chat and invites stay as drafts. You press send.</li>
+        <li><b>Never guesses a number or date.</b> It writes "not known" instead.</li>
+        <li><b>Keeps private data where it belongs.</b> IDs, salaries and bank details stay out of logs and pages.</li>
+        <li><b>Looks only, on live systems.</b> It opens forms, reads them, and presses Cancel.</li>
+        <li><b>Cannot delete files or publish code.</b> Blocked in your settings, not just asked.</li>
+      </ul>
+    </div>
+    <div class="pan o">
+      <div class="pl">Before you connect work tools</div>
+      <p class="lead" style="margin:0">Connect your HR system or mail only if your company allows it. Claude reads through them; it does not write. Your old setup was backed up before anything changed.</p>
+    </div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('na').textContent=D.counts.agents;$('ns').textContent=D.counts.skills;
+const n=D.steps.filter(Boolean).length;$('pbar').style.width=(n/4*100)+'%';$('ptxt').textContent=n+' of 4 done';
+$('foot').textContent='Built from your installed setup on '+D.built+'. To refresh it, ask Claude: "rebuild my starter kit page".';
+
+const steps=[
+ ['Setup installed','Agents, skills and safety rules were copied in. Your old setup was backed up first.','',''],
+ ['gstack ready','The review toolkit, installed from its official public source.','https://github.com/garrytan/gstack','Check it any time: type /gstack-office-hours'],
+ ['Playbook is yours','Written from your answers. It is how Claude knows you: your job, your tools, your rules.','','To change it, tell Claude: "add this to my playbook".'],
+ ['Your first real task','Pick something from your week. This shows the whole loop: a draft, a second check, and nothing sent.','Draft an offer letter for a Senior Accountant, start date not known yet, then have qa check it.','You will see: a draft with "start date: not known", plus a short check report.']
+];
+$('steps').innerHTML=steps.map((s,i)=>`<div class="pan ${D.steps[i]?'n':'g'}"><div class="step"><div class="tick ${D.steps[i]?'on':''}" aria-label="${D.steps[i]?'Done':'Not done yet'}">${D.steps[i]?'✓':i+1}</div><div>
+ <h3>${esc(s[0])}${D.steps[i]?'':' <span class="unit">· still to do</span>'}</h3><p>${esc(s[1])}</p>
+ ${s[2]?`<pre><button class="copy">Copy</button>${esc(s[2])}</pre>`:''}${s[3]?`<div class="see">${esc(s[3])}</div>`:''}</div></div></div>`).join('');
+
+$('agents').innerHTML=D.featured.length?D.featured.map(a=>`<div class="card"><h4>${esc(a.n)}</h4><p class="what">${esc(a.d)}</p><div class="say"><b>Try saying</b>${esc(a.s)}</div></div>`).join(''):'<div class="empty">No agents found yet. Ask Claude to run the installer again.</div>';
+
+const list=$('list'),q=$('q');
+const draw=()=>{const v=q.value.trim().toLowerCase();const r=D.all.filter(i=>!v||(i.n+' '+i.d).toLowerCase().includes(v)).slice(0,80);
+ list.innerHTML=r.length?r.map(i=>`<div class="row"><code>${esc(i.n)}<i>${i.k}</i></code><span>${esc(i.d)}</span></div>`).join(''):'<div class="empty">Nothing matches. Ask Claude: "which skill helps with this?"</div>';};
+q.addEventListener('input',draw);draw();
+
+const G=[['Before an idea','gstack-office-hours','Pushes back on the idea and asks if it is worth building.','I want a tracker for probation reviews. Run office hours on it.'],
+ ['Deciding scope','gstack-plan-ceo-review','Says what to keep, cut or make bigger.','Review the scope of this plan.'],
+ ['Planning a page','gstack-plan-design-review','Checks the look before anything is built.','Check the design of this form plan.'],
+ ['Something broke','gstack-investigate','Finds the real cause before fixing.','The leave calculator shows the wrong days. Investigate.'],
+ ['Before calling it done','gstack-review, then gstack-qa','Reads the change for bugs, then tests it like a user.','Review and test what we just built.'],
+ ['Personal data or logins','gstack-cso','A security check on who can see what.','Run a security check: this page shows salaries.'],
+ ['End of the week','gstack-retro','A short look back at what worked.','Run a retro on this week.']];
+$('gintro').textContent=(D.gstack?'Installed. ':'Not installed yet: ask Claude to "install gstack from the starter kit". ')+'Reach for it when you build something, like a tracker, a form or a small HR tool. A letter or a reply does not need it.';
+$('gstack').innerHTML=G.map(g=>`<div class="card"><span class="tag">${esc(g[0])}</span><h4>${esc(g[1])}</h4><p class="what">${esc(g[2])}</p><div class="say"><b>Try saying</b>${esc(g[3])}</div></div>`).join('');
+
+const tabs=[...document.querySelectorAll('.tabs button')];
+const show=v=>{tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));};
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+ const t=b.parentElement.textContent.replace(/^Copy/,'').trim();
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(err){b.textContent='Select and copy';}
+ setTimeout(()=>b.textContent='Copy',1500);});
+}
+</script>
+</body>
+</html>

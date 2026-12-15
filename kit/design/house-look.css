@@ -1,0 +1,69 @@
+/* House look: dark ink, violet glows, DM Sans, tinted glass panels. Use these tokens and classes for any page. */
+
+:root{
+  --ink:#07070f; --surf2:#17172b; --surf3:#20203a;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+  --text:#edeef7; --text2:#a8abc7; --muted:#8b8fae;
+  --deep:#1D2C81; --brand:#7672D0; --lt:#A5A1E8; --violet:#9F64FF;
+  --green:#3ED598; --red:#FF5C7A; --orange:#FFA340; --blue:#6FA8FF; --yellow:#E8CF6A;
+  --grid:rgba(255,255,255,.028); --glass:rgba(9,9,20,.78);
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sp:cubic-bezier(.2,.9,.25,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:14.5px;
+  line-height:1.6;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+/* The sky: three soft violet/blue glows behind everything. */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(900px 520px at 8% -10%,rgba(118,114,208,.20),transparent 60%),
+  radial-gradient(700px 460px at 92% 2%,rgba(159,100,255,.13),transparent 60%),
+  radial-gradient(900px 600px at 50% 106%,rgba(29,44,129,.30),transparent 62%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-block:40px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--lt);text-decoration:none} a:hover{color:#fff;text-decoration:underline}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:6px}
+.bsub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:0}
+.meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+
+/* Panels: tinted glass with a faint dot grid. Tints: r red, o orange, z brand, g green,
+   v violet, n neutral. */
+.pan{border-radius:15px;border:1px solid var(--line);padding:19px 21px;margin-bottom:15px;
+  background-image:radial-gradient(circle,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.pan.r{background:linear-gradient(150deg,rgba(255,92,122,.11),rgba(20,10,16,.45) 62%);border-color:rgba(255,92,122,.20)}
+.pan.o{background:linear-gradient(150deg,rgba(255,163,64,.10),rgba(22,17,10,.45) 62%);border-color:rgba(255,163,64,.19)}
+.pan.z{background:linear-gradient(150deg,rgba(118,114,208,.12),rgba(14,14,30,.45) 62%);border-color:rgba(165,161,232,.20)}
+.pan.g{background:linear-gradient(150deg,rgba(62,213,152,.10),rgba(10,20,16,.45) 62%);border-color:rgba(62,213,152,.19)}
+.pan.v{background:linear-gradient(150deg,rgba(159,100,255,.11),rgba(16,10,26,.45) 62%);border-color:rgba(159,100,255,.20)}
+.pan.n{background:linear-gradient(150deg,rgba(255,255,255,.035),rgba(14,14,26,.45) 62%)}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:11px}
+.pl{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--text2)}
+.pn{font-size:11px;color:var(--muted);text-align:right}
+.pbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.pan.r .num{color:var(--red)} .pan.o .num{color:var(--orange)} .pan.z .num{color:var(--lt)}
+.pan.g .num{color:var(--green)} .pan.v .num{color:var(--violet)}
+.unit{font-size:13px;color:var(--text2)}
+.psay{font-size:13px;color:var(--text2);margin:7px 0 0;max-width:78ch}
+
+/* Cards inside a panel, with a progress bar. */
+.card{border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin-bottom:11px;
+  background:linear-gradient(150deg,rgba(118,114,208,.06),rgba(12,18,16,.4) 62%);min-width:0}
+.bar{height:4px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--green))}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:6px;
+  color:var(--orange);border:1px solid rgba(255,163,64,.4)}
+.tag.ok{color:var(--green);border-color:rgba(62,213,152,.4)}
+.tag.bad{color:var(--red);border-color:rgba(255,92,122,.45)}
+
+/* Folds: small uppercase tab-like summaries. */
+.dtl summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;
+  font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+  padding:3px 9px;border:1px solid var(--line);border-radius:7px}
+.dtl summary::-webkit-details-marker{display:none}
+.dtl summary:hover,.dtl[open]>summary{color:var(--text2);background:rgba(255,255,255,.05)}
+.dtl .dn{font-size:10px;opacity:.6;letter-spacing:0;text-transform:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
